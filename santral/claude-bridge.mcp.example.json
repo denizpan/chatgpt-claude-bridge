@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "agent-bridge": {
+      "type": "stdio",
+      "command": "REPLACE_NODE_PATH",
+      "args": [
+        "REPLACE_SERVER_PATH"
+      ],
+      "env": {
+        "BRIDGE_ACTOR": "claude",
+        "BRIDGE_PROJECT": "REPLACE_PROJECT",
+        "BRIDGE_SESSION": "REPLACE_PAIR",
+        "BRIDGE_DB": "REPLACE_DB_PATH",
+        "BRIDGE_DELIVERY": "manual"
+      }
+    }
+  }
+}

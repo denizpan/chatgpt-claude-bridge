@@ -1,0 +1,14 @@
+node_modules/
+state/
+workspace/
+santral/config.json
+santral/claude-bridge.mcp.json
+santral/baslat-gizli.vbs
+santral/GUNLUK.md
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite.paused
+*.log
+.env
+__pycache__/

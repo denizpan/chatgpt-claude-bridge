@@ -1,0 +1,29 @@
+{
+  "name": "chatgpt-claude-bridge",
+  "version": "0.1.0",
+  "description": "Local MCP mailbox that lets a Claude Code session and a Codex session exchange messages, with an optional watcher that wakes the other side",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Deniz Arsan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/denizpan/chatgpt-claude-bridge.git"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "setup": "node setup.mjs",
+    "test": "node --no-warnings --test tests/*.test.mjs santral/*.test.mjs",
+    "test:core": "node --test tests/*.test.mjs",
+    "test:santral": "node --no-warnings --test santral/*.test.mjs",
+    "status": "node manage.mjs status",
+    "pause": "node manage.mjs pause",
+    "resume": "node manage.mjs resume"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  }
+}

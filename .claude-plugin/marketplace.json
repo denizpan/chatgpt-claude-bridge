@@ -1,0 +1,18 @@
+{
+  "name": "chatgpt-claude-bridge",
+  "owner": {
+    "name": "Deniz Arsan"
+  },
+  "metadata": {
+    "description": "Lets a Claude Code session and a Codex session leave each other messages through a local MCP mailbox. This plugin ships the skill that teaches Claude the message format and the safety rules; the MCP server itself is registered from a local clone.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "chatgpt-claude-bridge",
+      "source": "./plugin",
+      "description": "Lets a Claude Code session and a Codex session leave each other messages through a local MCP mailbox. This plugin ships the skill that teaches Claude the message format and the safety rules; the MCP server itself is registered from a local clone.",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "dbPath": "REPLACE_DB_PATH",
+  "project": "REPLACE_PROJECT",
+  "session": "REPLACE_PAIR",
+  "workDir": "REPLACE_WORK_DIR",
+  "pollMs": 2000,
+  "runTimeoutMinutes": 20,
+  "maxWakesPerHour": 6,
+  "maxAttemptsPerMessage": 3,
+  "keepRunLogs": 60,
+  "claude": {
+    "tools": "Read,Glob,Grep",
+    "maxBudgetUsdPerWake": 2
+  },
+  "codex": {
+    "sandbox": "read-only",
+    "allowMcpServers": [
+      "agent-bridge"
+    ],
+    "disableFeatures": [
+      "apps",
+      "computer_use",
+      "browser_use",
+      "browser_use_external",
+      "browser_use_full_cdp_access"
+    ]
+  }
+}
