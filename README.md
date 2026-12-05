@@ -248,6 +248,7 @@ Everything in `santral/kurallar.md` is an instruction to the woken session, for 
 - What a woken Claude session can read was not measured. The Santral passes no flag that confines the read tools to `workDir` and `extraDirs`, so assume it can read any file your user account can read.
 - If you sign in to Claude Code with an API key in an environment variable (a name that starts with `ANTHROPIC`), a woken Claude session does not receive it and cannot sign in. The Santral was used with a subscription login.
 - The Santral does not check your rules file. A placeholder you did not fill in reaches the woken session as written.
+- `node setup.mjs` checks that `santral/claude-bridge.mcp.json` exists, not what it holds. If that file is damaged while `santral/config.json` is complete, the closing note still says the values are the stored ones.
 - Each assistant sends what it reads to its own model provider.
 
 ## Customise for your own rules
@@ -255,8 +256,8 @@ Everything in `santral/kurallar.md` is an instruction to the woken session, for 
 The bridge knows nothing about your work. Three places make it yours.
 
 1. **`santral/kurallar.md`**: the rules for woken sessions. Go through the numbered rules, fill every `<...>` placeholder, decide what may be done without asking, and set the language. Restart the Santral afterwards. The file is part of the repository, so keep a copy of your version before you pull a newer one.
-2. **`santral/config.json`**: tools, sandbox and limits, as in the table above.
-3. **Labels**: run `node setup.mjs --project <label> --pair <label>` when you want different labels, for example after a project is finished. It only prints the new values: repeat steps 3 to 5 of [Install](#install) with them, and store them with `node setup.mjs --write-local --force --project <label> --pair <label>` so the Santral uses the same ones. One registration points at one mailbox at a time.
+2. **`santral/config.json`**: tools, sandbox and limits, as in the table above. `node setup.mjs --write-local --force` writes this file again from the template. If the file can still be read (valid JSON that holds the mailbox file, the work folder and both labels), those four values are kept; every other setting you changed by hand (tools, sandbox, limits) goes back to the shipped value, and keys you added are removed. Note your own settings first and put them back afterwards. If the file can no longer be read, the command writes the default values and a new random pair label: in that case pass the stored values with `--project`, `--pair`, `--db` and `--work-dir`. A Windows path in this file needs forward slashes or doubled backslashes (`C:/tools/claude.exe`); single backslashes make the file invalid or change the path.
+3. **Labels**: run `node setup.mjs --project <label> --pair <label>` when you want different labels, for example after a project is finished. It only prints the new values: repeat steps 3 to 5 of [Install](#install) with them, and store them with `node setup.mjs --write-local --force --project <label> --pair <label>` so the Santral uses the same ones. That is the `--force` of item 2: put your own settings back afterwards. One registration points at one mailbox at a time.
 
 For the sessions you work in yourself (not the ones the Santral wakes), copy this block into your project's `CLAUDE.md` (Claude Code) and `AGENTS.md` (Codex) and fill it in:
 
@@ -288,6 +289,7 @@ Tested for this package in December 2026 on Windows 10 with Node.js 24.14:
 - A clean `npm ci`, then two real server processes exchanging a request and a reply through a scratch mailbox.
 - The Santral as a real process with a harmless stand-in for `claude` and `codex`: wake in both directions, `BILGI` not woken, hourly limit, pause and resume, stop.
 - The plugin manifest and the skill loading in Claude Code.
+- Installing the plugin from GitHub into a temporary configuration folder: Claude Code kept a clone of the whole repository, installed exactly the three files of `plugin/`, and ran nothing from the clone (no `node_modules` folder appeared).
 
 Known from the private setup this package was made from (November and December 2026, same code, wider tool settings): real wakes in both directions between Claude Code and Codex, and the expired-login behaviour.
 
@@ -298,7 +300,6 @@ Not tested:
 - A real wake with the narrow example values (read-only Claude tools, `read-only` Codex sandbox). If a woken Codex cannot answer in `read-only`, `workspace-write` is the mode that was used in practice.
 - Applying the printed Codex block on a fresh machine. It has the same shape as a working registration.
 - `node santral/kontrol.mjs` with all four real registrations in place. Its first three lines were checked; the Codex line was not.
-- Installing the plugin from GitHub. It was installed from a local copy of this repository into a temporary configuration folder; exactly the three files of `plugin/` were installed.
 - The two automatic delivery modes in `lib/delivery.mjs` (`claude-channel`, `codex-queue`) with real apps. They are covered by automated tests only; `manual` is the default.
 
 ## Files

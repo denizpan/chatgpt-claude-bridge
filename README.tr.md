@@ -229,6 +229,7 @@ Santral'in Windows oturumu açılınca pencere açmadan başlaması için `santr
 - Uyanan Claude oturumunun neleri okuyabildiği ölçülmedi. Santral, okuma araçlarını `workDir` ve `extraDirs` ile sınırlayan bir bayrak vermez; kullanıcı hesabının okuyabildiği her dosyayı okuyabileceğini varsay.
 - Claude Code'a ortam değişkenindeki bir API anahtarıyla (adı `ANTHROPIC` ile başlayan değişken) giriş yapıyorsan uyanan Claude oturumu bu değişkeni almaz ve giriş yapamaz. Santral abonelik girişiyle kullanıldı.
 - Santral kural dosyanı denetlemez. Doldurmadığın bir yer tutucu uyanan oturuma yazıldığı gibi gider.
+- `node setup.mjs`, `santral/claude-bridge.mcp.json` dosyasının var olup olmadığına bakar, içeriğine bakmaz. `santral/config.json` tamken o dosya bozuksa kapanış notu yine değerlerin kayıtlı değerler olduğunu söyler.
 - Her asistan okuduğunu kendi model sağlayıcısına gönderir.
 
 ## Kendi kurallarına uyarla
@@ -236,8 +237,8 @@ Santral'in Windows oturumu açılınca pencere açmadan başlaması için `santr
 Köprü senin işin hakkında hiçbir şey bilmez. Onu kendi işine uydurmak için üç yere bakarsın.
 
 1. **`santral/kurallar.md`**: uyanan oturumların kuralları. Numaralı maddeleri tek tek oku, `<...>` ile gösterilen her yeri doldur, sormadan nelerin yapılabileceğine karar ver ve köprü mesajlarının dilini yaz. Sonra Santral'i yeniden başlat. Dosya deponun parçasıdır; yeni sürümü çekmeden önce kendi hâlinin bir kopyasını al.
-2. **`santral/config.json`**: araçlar, sandbox ve sınırlar; yukarıdaki tablo.
-3. **Etiketler**: başka etiketler istediğinde (örneğin bir proje bittikten sonra) `node setup.mjs --project <etiket> --pair <etiket>` çalıştır. Bu komut yeni değerleri yalnız yazdırır: [Kurulum](#kurulum) bölümünün 3-5. adımlarını bu değerlerle yinele ve Santral de aynı değerleri kullansın diye `node setup.mjs --write-local --force --project <etiket> --pair <etiket>` ile sakla. Bir kayıt aynı anda tek bir posta kutusunu gösterir.
+2. **`santral/config.json`**: araçlar, sandbox ve sınırlar; yukarıdaki tablo. `node setup.mjs --write-local --force` bu dosyayı şablondan yeniden yazar. Dosya hâlâ okunabiliyorsa (geçerli JSON; posta kutusu dosyası, çalışma klasörü ve iki etiket içinde duruyor) bu dört değer korunur; elle değiştirdiğin öteki ayarlar (araçlar, sandbox, sınırlar) paketle gelen değerlere döner, elle eklediğin anahtarlar silinir. Önce kendi ayarlarını not al, sonra yeniden gir. Dosya artık okunamıyorsa komut varsayılan değerleri ve yeni, rastgele bir eşleşme etiketi yazar: o durumda kayıtlı değerleri `--project`, `--pair`, `--db` ve `--work-dir` ile ver. Bu dosyada Windows yolu düz bölüyle ya da çift ters bölüyle yazılır (`C:/tools/claude.exe`); tek ters bölü dosyayı geçersiz kılar ya da yolu değiştirir.
+3. **Etiketler**: başka etiketler istediğinde (örneğin bir proje bittikten sonra) `node setup.mjs --project <etiket> --pair <etiket>` çalıştır. Bu komut yeni değerleri yalnız yazdırır: [Kurulum](#kurulum) bölümünün 3-5. adımlarını bu değerlerle yinele ve Santral de aynı değerleri kullansın diye `node setup.mjs --write-local --force --project <etiket> --pair <etiket>` ile sakla. Bu, 2. maddedeki `--force` komutudur: ardından kendi ayarlarını yeniden gir. Bir kayıt aynı anda tek bir posta kutusunu gösterir.
 
 Kendi çalıştığın oturumlar için (Santral'in uyandırdıkları için değil) şu bloğu projenin `CLAUDE.md` (Claude Code) ve `AGENTS.md` (Codex) dosyasına kopyalayıp doldur:
 
@@ -269,6 +270,7 @@ Bu paket için Aralık 2026'da, Windows 10 ve Node.js 24.14 ile denenenler:
 - Temiz bir `npm ci`, ardından iki gerçek sunucu sürecinin deneme posta kutusu üzerinden bir istek ve bir yanıt alışverişi.
 - Santral'in gerçek süreç olarak, `claude` ve `codex` yerine zararsız bir sahte programla çalışması: iki yönde uyandırma, `BILGI` mesajında uyandırmama, saatlik sınır, duraklatma ve devam, durdurma.
 - Eklenti manifestinin doğrulanması ve skill'in Claude Code'da yüklenmesi.
+- Eklentinin GitHub'dan geçici bir ayar klasörüne kurulması: Claude Code bütün deponun bir kopyasını tuttu, yalnız `plugin/` klasöründeki üç dosyayı kurdu ve o kopyadan hiçbir şey çalıştırmadı (`node_modules` klasörü oluşmadı).
 
 Bu paketin çıkarıldığı özel kurulumdan bilinenler (Kasım ve Aralık 2026, aynı kod, daha geniş araç ayarları): Claude Code ile Codex arasında iki yönde gerçek uyandırma ve giriş süresi dolduğundaki davranış.
 
@@ -279,7 +281,6 @@ Denenmeyenler:
 - Dar örnek değerlerle gerçek bir uyandırma (salt okunur Claude araçları, `read-only` Codex sandbox'ı). Uyanan Codex `read-only` modunda yanıt veremezse: uygulamada `workspace-write` modu kullanıldı.
 - Yazdırılan Codex bloğunun yeni bir bilgisayara uygulanması. Blok, çalışan bir kayıtla aynı biçimdedir.
 - `node santral/kontrol.mjs` komutunun dört gerçek kayıt yerindeyken çalıştırılması. İlk üç satırı denendi, Codex satırı denenmedi.
-- Eklentinin GitHub'dan kurulması. Eklenti bu deponun yerel bir kopyasından geçici bir ayar klasörüne kuruldu; yalnız `plugin/` klasöründeki üç dosya kuruldu.
 - `lib/delivery.mjs` içindeki iki otomatik teslim modunun (`claude-channel`, `codex-queue`) gerçek uygulamalarla denenmesi. Yalnız otomatik sınamaları vardır; varsayılan `manual` modudur.
 
 ## Dosyalar
