@@ -306,6 +306,10 @@ Denenmeyenler:
 - [denetci-ajani](https://github.com/denizpan/denetci-ajani): bir işe "bitti" denmeden önce onu doğrulayan bağımsız denetçi ajanı
 - [kling-ai-skill](https://github.com/denizpan/kling-ai-skill): Kling AI video rehberi
 - [elevenlabs-skill](https://github.com/denizpan/elevenlabs-skill): ElevenLabs rehberi
+- [voiceover-quality-gate](https://github.com/denizpan/voiceover-quality-gate): metinden üretilen seslendirme için yayın öncesi denetim (İngilizce)
+- [public-release-audit](https://github.com/denizpan/public-release-audit): özel bir skill, ajan, eklenti ya da depo herkese açılmadan önce yapılan denetim (İngilizce)
+- [picture-book-kit](https://github.com/denizpan/picture-book-kit): resimli çocuk kitabı metni yazan ve sayfa görsellerinden sabit düzenli (fixed-layout) EPUB 3 oluşturan iki skill (İngilizce)
+- [kids-content-review-board](https://github.com/denizpan/kids-content-review-board): çocuk içeriğini çocuk, ebeveyn ve gelişim gözüyle okuyan yapay zekâ ajanları; sayfa ve uygulamalar için güvenlik ve gizlilik denetimi (İngilizce)
 
 ## Lisans
 

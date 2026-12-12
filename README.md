@@ -325,6 +325,10 @@ Not tested:
 - [denetci-ajani](https://github.com/denizpan/denetci-ajani): an independent auditor agent that checks work before it is called done (in Turkish)
 - [kling-ai-skill](https://github.com/denizpan/kling-ai-skill): Kling AI video guide
 - [elevenlabs-skill](https://github.com/denizpan/elevenlabs-skill): ElevenLabs guide
+- [voiceover-quality-gate](https://github.com/denizpan/voiceover-quality-gate): checks generated narration before it is published
+- [public-release-audit](https://github.com/denizpan/public-release-audit): audits a private skill, plugin or repository before it is published
+- [picture-book-kit](https://github.com/denizpan/picture-book-kit): writes the text of a children's picture book and builds a fixed-layout EPUB 3 from finished page images
+- [kids-content-review-board](https://github.com/denizpan/kids-content-review-board): AI readers for children's stories and texts, and a safety and privacy check for the pages and apps that carry them
 
 ## Licence
 
